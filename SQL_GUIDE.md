@@ -1,8 +1,31 @@
-# Explore the SQL project
+# SQL Guide
 
-## MySQL console
+All SQL files are in `database/`. Scripts `01` through `08` contain the schema, indexes, sample data, functions, procedures, triggers, CNG extension, and views. `DEMO_QUERIES.sql` contains read-only examples.
 
-Double-click `SQL-Console.cmd`. It connects to this project's database using its private local client settings without displaying a password. Try:
+## MySQL Workbench
+
+1. Run `Start.cmd`.
+2. Open Workbench and click **+** beside MySQL Connections.
+3. Enter these settings:
+
+| Setting | Value |
+| --- | --- |
+| Connection name | EV ChargeFlow |
+| Connection method | Standard (TCP/IP) |
+| Hostname | `127.0.0.1` |
+| Port | `3307` |
+| Username | `chargeflow_app` |
+| Default schema | `ev_chargeflow` |
+
+4. Read `DB_PASSWORD` privately from `backend/.env` and enter it in the Workbench password prompt. Do not share the password or file.
+5. Click **Test Connection**, then **OK**, and open the connection.
+6. In **Schemas**, refresh and expand `ev_chargeflow` to see tables, views, procedures, and functions. Right-click a table and choose **Select Rows - Limit 1000** to view its data.
+
+Use **File > Open SQL Script** to read files from `database/`. Opening a script does not execute it. If routine definitions are hidden by account permissions, read their source files instead.
+
+## Run queries
+
+Open a query tab in Workbench, paste a query, and click the lightning button. Alternatively, double-click `SQL-Console.cmd` and enter:
 
 ```sql
 USE ev_chargeflow;
@@ -10,40 +33,6 @@ SHOW TABLES;
 DESCRIBE Reservations;
 SELECT * FROM Stations;
 SELECT * FROM vw_station_revenue;
-SOURCE database/DEMO_QUERIES.sql;
 ```
 
-Enter `exit` to leave the console. Use `Stop.cmd` when finished with all project servers. Do not run installation scripts again against this populated database.
-
-## MySQL Workbench
-
-Start the project first. In Workbench, create a new connection with a neutral name such as **EV ChargeFlow Local**:
-
-- Connection method: Standard TCP/IP
-- Hostname: `127.0.0.1`
-- Port: `3307`
-- Username: `chargeflow_app`
-- Default schema: `ev_chargeflow`
-
-Read the generated password privately from `backend/.env` and enter it into Workbench's local password prompt. Never share the file or password. This application account can read project data and run application workflows; it cannot create/drop the schema or access other project databases. Use the SQL Console for administrative inspection if Workbench hides routine definitions due to limited permissions.
-
-Expand `ev_chargeflow` in the Schemas panel to see Tables, Views, Stored Procedures, and Functions. Refresh the panel if needed. Open any SQL source file with File -> Open SQL Script. You can inspect all eight scripts without executing them.
-
-## What to show in a subject demonstration
-
-| File | SQL concepts |
-| --- | --- |
-| `01_schema.sql` | 11 tables, primary/foreign/unique keys, CHECK constraints, relationships |
-| `02_indexes.sql` | Composite indexes and query access patterns |
-| `03_seed_data.sql` | Deterministic fictional records and a seed transaction |
-| `04_functions.sql` | Deterministic function `fn_calculate_bill` and decimal billing |
-| `05_procedures.sql` | 7 procedures, transactions, row locking, validation, SIGNAL |
-| `06_triggers.sql` | 3 triggers protecting meter readings and billed sessions |
-| `07_cng_extension.sql` | Additive CNG demonstration records |
-| `08_views.sql` | 6 views, joins, aggregation, refund-aware reporting |
-| `DEMO_QUERIES.sql` | Read-only object counts, joins, CTE/window ranking, EXPLAIN |
-| `backend/routes/analytics.py` | SQL recommendations using CTEs and ROW_NUMBER |
-
-Fresh seed row counts: Users 14; Vehicles 26; Stations 9; Charging_Points 23; Reservations 35; Charging_Sessions 24; Energy_Readings 72; Payments 26. Registering accounts or submitting operational forms changes these counts.
-
-All demonstration queries are read-only. Do not reset data, reseed, alter schemas, or run write tests until you intend those changes.
+Enter `exit` to close the console. Run `Stop.cmd` to stop the project. Do not rerun installation scripts against an existing database unless you intend to change its data or structure.
