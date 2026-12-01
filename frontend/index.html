@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EV ChargeFlow smart charging operations dashboard">
+  <title>EV ChargeFlow</title>
+  <!-- Leaflet CSS is also backed by the small local fallback in styles.css. -->
+  <link rel="stylesheet" href="vendor/leaflet.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-visual">
+      <div class="brand brand-large"><span class="brand-mark">↯</span><span>EV ChargeFlow</span></div>
+      <div class="auth-hero">
+        <p class="eyebrow">SMART CHARGING OPERATIONS</p>
+        <h1>Move every charge<br><span>with confidence.</span></h1>
+        <p>Reservation intelligence, transparent billing, and demand analytics in one calm workspace.</p>
+      </div>
+      <div class="auth-visual-stats"><span><strong>LIVE</strong><small>connected hubs</small></span><span><strong>24/7</strong><small>operations view</small></span></div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="mobile-brand brand"><span class="brand-mark">↯</span><span>EV ChargeFlow</span></div>
+        <div class="auth-heading"><p class="eyebrow">WELCOME BACK</p><h2 id="auth-title">Sign in to your workspace</h2><p id="auth-subtitle">Use an API-registered account to access live operations.</p></div>
+        <form id="login-form" class="stack-form">
+          <label>Email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input name="password" type="password" placeholder="Your password" autocomplete="current-password" required></label>
+          <button class="button button-primary button-wide" type="submit">Sign in <span>→</span></button>
+        </form>
+        <form id="register-form" class="stack-form hidden">
+          <label>Full name<input name="full_name" type="text" placeholder="Your full name" required></label>
+          <label>Email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input name="password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required></label>
+          <label>Phone <span class="muted">optional</span><input name="phone" type="tel" placeholder="+91 ..."></label>
+          <button class="button button-primary button-wide" type="submit">Create account <span>→</span></button>
+        </form>
+        <div class="auth-switch"><span id="auth-switch-label">New to ChargeFlow?</span><button id="auth-switch" class="link-button" type="button">Create an account</button></div>
+        <button id="demo-button" class="button button-ghost button-wide" type="button">Continue to demo dashboard</button>
+        <p class="auth-note">Demo access only changes the local display profile. Database writes still require the Flask API and its validated procedures.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand"><span class="brand-mark">↯</span><span>EV ChargeFlow</span></div>
+        <button id="sidebar-close" class="icon-button sidebar-close" aria-label="Close navigation">×</button>
+      </div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
+        <button data-page="dashboard" class="nav-item active"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+        <button data-page="stations" class="nav-item"><span class="nav-icon">⌁</span><span>Stations</span></button>
+        <button data-page="smart-slot" class="nav-item"><span class="nav-icon">✦</span><span>Smart Slot</span></button>
+        <button data-page="vehicles" class="nav-item"><span class="nav-icon">▱</span><span>Vehicles</span></button>
+        <button data-page="reservations" class="nav-item"><span class="nav-icon">◷</span><span>Reservations</span></button>
+        <button data-page="sessions" class="nav-item"><span class="nav-icon">◉</span><span>Charging Sessions</span></button>
+        <button data-page="payments" class="nav-item"><span class="nav-icon">◇</span><span>Payments</span></button>
+        <button data-page="analytics" class="nav-item"><span class="nav-icon">▥</span><span>Analytics</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile-mini"><div id="profile-avatar" class="avatar">D</div><div><strong id="profile-name">Demo Operator</strong><small id="profile-role">operator</small></div><button id="logout-button" class="icon-button" title="Log out">↪</button></div>
+        <div class="sidebar-foot"><span class="pulse-dot"></span><span>Operations online</span></div>
+      </div>
+    </aside>
+    <div id="sidebar-scrim" class="sidebar-scrim"></div>
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open navigation">☰</button><div><p class="breadcrumb">EV CHARGEFLOW <span>/</span> <strong id="page-kicker">OVERVIEW</strong></p><h1 id="page-title">Operations dashboard</h1></div></div>
+        <div class="topbar-actions"><div id="api-status" class="api-status"><span class="status-dot"></span><span>Checking API</span></div><button id="refresh-button" class="icon-button" title="Refresh current page">↻</button><div class="top-date" id="top-date"></div></div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="vendor/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/stations.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/reservations.js"></script>
+  <script src="js/sessions.js"></script>
+  <script src="js/payments.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
